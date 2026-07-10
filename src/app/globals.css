@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Palette */
+  --color-blush: #f4dcd6;
+  --color-blush-deep: #e9c2b8;
+  --color-sage: #a8b79b;
+  --color-sage-deep: #8a9c7c;
+  --color-cream: #fdf8f3;
+  --color-lavender: #d8c6e3;
+  --color-terracotta: #d89478;
+  --color-ink: #4a3b35;
+  --color-ink-soft: #7a6a63;
+
+  /* Type */
+  --font-display: var(--font-playfair);
+  --font-script: var(--font-cormorant);
+  --font-sans: var(--font-poppins);
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Reveal (scroll fade + rise) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 400ms ease-out;
+  }
+}
+
+/* ---------- Grain overlay ---------- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Floating petals (decorative, allowed to loop) ---------- */
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(14px, -18px) rotate(12deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+.petal {
+  position: absolute;
+  border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+  background: var(--color-terracotta);
+  opacity: 0.35;
+  animation: drift 9s var(--ease-soft) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    animation: none;
+  }
+}
+
+/* ---------- Nav underline draw-in ---------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0%;
+  height: 1.5px;
+  background: var(--color-terracotta);
+  transition: width 350ms var(--ease-soft), left 350ms var(--ease-soft);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+  left: 0%;
+}
+
+/* ---------- Illustration icon wiggle ---------- */
+.icon-wiggle {
+  transition: transform 400ms var(--ease-soft);
+}
+.group:hover .icon-wiggle {
+  animation: wiggle 550ms var(--ease-soft);
+}
+@keyframes wiggle {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.08) rotate(-4deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .icon-wiggle {
+    animation: none;
+  }
 }
