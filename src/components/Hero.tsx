@@ -49,7 +49,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#booking"
-              className="rounded-full bg-terracotta px-7 py-3.5 font-sans text-sm font-medium text-cream shadow-[0_10px_24px_-8px_rgba(216,148,120,0.6)] transition-all duration-[400ms] ease-soft hover:-translate-y-0.5 hover:bg-[#c37f60] hover:shadow-[0_16px_30px_-8px_rgba(216,148,120,0.7)]"
+              className="rounded-full bg-terracotta px-7 py-3.5 font-sans text-sm font-medium text-cream shadow-[0_10px_24px_-8px_rgba(216,148,120,0.6)] transition-all duration-[400ms] ease-soft hover:-translate-y-0.5 hover:bg-[#c37f60] hover:shadow-[0_16px_30px_-8px_rgba(216,148,120,0.7)] dark:shadow-[0_10px_30px_-6px_rgba(226,166,132,0.55)] dark:hover:shadow-[0_16px_36px_-8px_rgba(226,166,132,0.7)]"
             >
               Reserve Your Visit
             </a>
@@ -89,7 +89,7 @@ export default function Hero() {
                 priority
               />
             </div>
-            <div className="absolute -bottom-10 -left-10 h-40 w-40 overflow-hidden rounded-[2rem_1rem_2rem_1rem] border-4 border-cream shadow-[0_20px_40px_-16px_rgba(74,59,53,0.4)] rotate-[-4deg] sm:h-48 sm:w-48">
+            <div className="absolute -bottom-10 -left-10 h-40 w-40 overflow-hidden rounded-[2rem_1rem_2rem_1rem] border-4 border-surface shadow-[0_20px_40px_-16px_rgba(74,59,53,0.4)] rotate-[-4deg] sm:h-48 sm:w-48">
               <Image
                 src="https://picsum.photos/seed/bloomblush-hero2/420/420"
                 alt="Fresh hand-tied bouquet of blush roses and sage foliage"
@@ -98,7 +98,7 @@ export default function Hero() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute -top-6 -right-6 rotate-[4deg] rounded-2xl bg-cream px-4 py-3 font-display shadow-[0_16px_30px_-12px_rgba(74,59,53,0.3)]">
+            <div className="absolute -top-6 -right-6 rotate-[4deg] rounded-2xl bg-surface px-4 py-3 font-display shadow-[0_16px_30px_-12px_rgba(74,59,53,0.3)]">
               <span className="block text-[10px] uppercase tracking-[0.2em] text-ink-soft">
                 Est. 2018
               </span>

@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 import Parallax from "./Parallax";
 
 const inputClass =
-  "mt-2 w-full rounded-2xl border border-ink/10 bg-white/80 px-4 py-3 font-sans text-sm text-ink placeholder:text-ink-soft/60 outline-none transition-all duration-[350ms] ease-soft focus:border-terracotta focus:shadow-[0_0_0_4px_rgba(216,148,120,0.15)]";
+  "mt-2 w-full rounded-2xl border border-ink/10 bg-surface-2/80 px-4 py-3 font-sans text-sm text-ink placeholder:text-ink-soft/60 outline-none transition-all duration-[350ms] ease-soft focus:border-terracotta focus:shadow-[0_0_0_4px_rgba(216,148,120,0.15)]";
 
 export default function Booking() {
   const [status, setStatus] = useState<"idle" | "sent">("idle");
@@ -54,7 +54,7 @@ export default function Booking() {
         <Reveal delay={150}>
           <form
             onSubmit={handleSubmit}
-            className="rounded-[2.5rem] bg-white/80 p-8 shadow-[0_30px_60px_-24px_rgba(74,59,53,0.3)] md:p-10"
+            className="rounded-[2.5rem] bg-surface-2/80 p-8 shadow-[0_30px_60px_-24px_rgba(74,59,53,0.3)] md:p-10"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
@@ -110,7 +110,7 @@ export default function Booking() {
 
             <button
               type="submit"
-              className="mt-7 w-full rounded-full bg-terracotta px-7 py-3.5 font-sans text-sm font-medium text-cream shadow-[0_10px_24px_-8px_rgba(216,148,120,0.6)] transition-all duration-[400ms] ease-soft hover:-translate-y-0.5 hover:bg-[#c37f60] hover:shadow-[0_16px_30px_-8px_rgba(216,148,120,0.7)]"
+              className="mt-7 w-full rounded-full bg-terracotta px-7 py-3.5 font-sans text-sm font-medium text-cream shadow-[0_10px_24px_-8px_rgba(216,148,120,0.6)] transition-all duration-[400ms] ease-soft hover:-translate-y-0.5 hover:bg-[#c37f60] hover:shadow-[0_16px_30px_-8px_rgba(216,148,120,0.7)] dark:shadow-[0_10px_30px_-6px_rgba(226,166,132,0.55)] dark:hover:shadow-[0_16px_36px_-8px_rgba(226,166,132,0.7)]"
             >
               Send Booking Request
             </button>

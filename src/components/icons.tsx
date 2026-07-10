@@ -66,6 +66,32 @@ export function BouquetIcon({ className = "" }: IconProps) {
   );
 }
 
+export function SunIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className}>
+      <circle cx="32" cy="32" r="12" stroke="currentColor" strokeWidth="2.2" />
+      <path
+        d="M32 8v7M32 49v7M8 32h7M49 32h7M15.5 15.5l5 5M43.5 43.5l5 5M48.5 15.5l-5 5M20.5 43.5l-5 5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function MoonIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className}>
+      <path
+        d="M42 14c-10 2-17 11-17 21 0 12 9.5 21 21 21 4 0 7.7-1.1 10.9-3-6.5 3.9-14.7 4.6-22 1-11-5.5-15.5-18.8-10-29.8C27.3 18.1 34 14.2 42 14Z"
+        fill="currentColor"
+      />
+      <path d="M46 12l1.4 3.6L51 17l-3.6 1.4L46 22l-1.4-3.6L41 17l3.6-1.4L46 12Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function ArrowIcon({ className = "" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className}>

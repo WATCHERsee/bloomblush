@@ -21,7 +21,7 @@ export default function About() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -right-8 -bottom-10 h-36 w-36 overflow-hidden rounded-[2rem] border-4 border-cream shadow-[0_20px_40px_-16px_rgba(74,59,53,0.4)] rotate-[5deg] sm:h-44 sm:w-44 transition-transform duration-500 ease-soft hover:rotate-0 hover:scale-105">
+          <div className="absolute -right-8 -bottom-10 h-36 w-36 overflow-hidden rounded-[2rem] border-4 border-surface shadow-[0_20px_40px_-16px_rgba(74,59,53,0.4)] rotate-[5deg] sm:h-44 sm:w-44 transition-transform duration-500 ease-soft hover:rotate-0 hover:scale-105">
             <Image
               src="https://picsum.photos/seed/bb-about2/300/300"
               alt="Close up of hands tying a bouquet"

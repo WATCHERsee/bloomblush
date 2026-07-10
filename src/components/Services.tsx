@@ -59,7 +59,7 @@ export default function Services() {
           {SERVICES.map((service, i) => (
             <Reveal key={service.title} delay={i * 100} className={i % 2 === 1 ? "sm:translate-y-6" : ""}>
               <article
-                className={`group relative h-full rounded-[2rem] border border-ink/5 bg-white/70 p-8 shadow-[0_10px_30px_-18px_rgba(74,59,53,0.25)] transition-all duration-[400ms] ease-soft ${service.hoverClass}`}
+                className={`group relative h-full rounded-[2rem] border border-ink/5 bg-surface-2/70 p-8 shadow-[0_10px_30px_-18px_rgba(74,59,53,0.25)] transition-all duration-[400ms] ease-soft ${service.hoverClass}`}
               >
                 <div className="icon-wiggle flex h-14 w-14 items-center justify-center rounded-2xl bg-blush text-terracotta">
                   <service.icon className="h-8 w-8" />

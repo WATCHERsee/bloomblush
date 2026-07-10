@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   /* Palette */
   --color-blush: #f4dcd6;
@@ -12,6 +14,10 @@
   --color-ink: #4a3b35;
   --color-ink-soft: #7a6a63;
 
+  /* Surfaces — theme-aware, see [data-theme='dark'] overrides below */
+  --color-surface: #fdf8f3;
+  --color-surface-2: #ffffff;
+
   /* Type */
   --font-display: var(--font-playfair);
   --font-script: var(--font-cormorant);
@@ -21,12 +27,33 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Dark theme re-tints the same palette instead of swapping it out —
+ * blush/sage/lavender move into deeper jewel tones and terracotta warms
+ * up a touch so it still reads as the accent against a dark surface.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-blush: #4a2f34;
+  --color-blush-deep: #5c3a3a;
+  --color-sage: #5f7358;
+  --color-sage-deep: #8fae7d;
+  --color-lavender: #4b3d5c;
+  --color-terracotta: #e2a684;
+  --color-ink: #f3e7e1;
+  --color-ink-soft: #c9b3aa;
+
+  --color-surface: #211a1c;
+  --color-surface-2: #2b2226;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -34,6 +61,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Smooth theme toggle for elements without their own transition utility;
+   interactive elements keep whatever timing they already declare since a
+   class-based transition always outranks this universal-selector rule. */
+*,
+*::before,
+*::after {
+  transition: background-color 400ms var(--ease-soft), border-color 400ms var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none;
   }
 }
 
@@ -66,6 +110,10 @@ body {
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+[data-theme="dark"] .grain-overlay {
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
 
 /* ---------- Floating petals (decorative, allowed to loop) ---------- */
 @keyframes drift {
@@ -85,6 +133,9 @@ body {
   background: var(--color-terracotta);
   opacity: 0.35;
   animation: drift 9s var(--ease-soft) infinite;
+}
+[data-theme="dark"] .petal {
+  opacity: 0.5;
 }
 @media (prefers-reduced-motion: reduce) {
   .petal {

@@ -74,7 +74,7 @@ export default function Gallery() {
                   sizes="(min-width: 768px) 33vw, 50vw"
                   className="scale-[1.06] object-cover opacity-0 transition-all duration-500 ease-soft [.is-visible_&]:opacity-100 [.is-visible_&]:scale-100 group-hover:scale-[1.08] group-hover:rotate-1"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-[350ms] ease-soft group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-[350ms] ease-soft group-hover:opacity-100" />
                 <p className="pointer-events-none absolute inset-x-4 bottom-4 translate-y-2 font-sans text-sm font-medium text-cream opacity-0 transition-all duration-[350ms] ease-soft group-hover:translate-y-0 group-hover:opacity-100">
                   {item.caption}
                 </p>
